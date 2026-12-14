@@ -1,3 +1,34 @@
+# PortFlow
+
+Terminal planning with persistent selection across filters and explicit bulk-action scope.
+
+**React · TypeScript · Vite** · [Open the independent demo](https://akrambadr99.github.io/PortFlow/) · Sample data only
+
+![See what a bulk action affects, desktop](docs/frontend/1360.png)
+
+[Tablet capture](docs/frontend/820.png) · [Mobile capture](docs/frontend/390.png)
+
+## See what a bulk action affects
+
+Open Plan berths. Select calls, narrow the filter and compare the total with visible rows. Clear only this page, then clear the full selection.
+
+## My earlier contribution
+
+I implemented shared UI controls and distinguished the current page from the complete selection. The collection view keeps checked berth calls separate from the visible subset. See 7deb843 · 5d0fc67 in the repository history.
+
+## Interface improvements
+
+The dashboard leads with berth planning. A live total now describes the claim button directly. Repeating that count near the action takes space but makes hidden selections harder to miss.
+
+The dashboard uses shared page titles, statistics and cards backed by a read model. Native links and a disclosure preserve keyboard behavior. Two-column mobile statistics keep related totals together.
+Changed files: src/terminal-planning/berth-board/TerminalCollectionPage.tsx, src/features/dashboard/DashboardPage.tsx, src/design-system.css, src/app/router.tsx.
+
+## Reproduce the browser checks
+
+Use the setup instructions below and run the development server at the repository root. Install Chromium with `npx playwright install chromium`. Run `node portfolio-check.cjs http://localhost:5173` with your development origin. The hosted build uses a separate Vite base path. The keyboard checks cover 390, 820 and 1360 px in Chromium. They do not certify screen reader support. Portfolio changes were developed with AI assistance.
+
+---
+
 <p align="center">
   <img src="docs/media/project-banner.svg" alt="PortFlow — Maritime port and container terminal operations" width="100%">
 </p>

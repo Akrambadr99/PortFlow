@@ -47,8 +47,8 @@ export function TerminalCollectionPage() {
           {record.id}</button> · {record.plan.calls.length} calls · plan r{record.plan.revision} ·
           {record.restrictedCallIds.length} restricted{record.archived ? ' · archived' : ''} · {terminalTriage.states.find(item => item.value === terminalTriage.state(record))?.label}</li>)}</ul> : <p>{collection.terminals.length ? 'No terminals match this view. Reset the view to see available records.' : 'No terminals are available yet.'}</p>}
       <ExplorerPagination page={explorer.page} pageCount={explorer.pageCount} matchingCount={explorer.matchingCount} onPageChange={page => { explorer.setView({ page }) }} />
-      <p>Bulk claims include all checked berth calls. Review the selection summary in the selected terminal before claiming.</p>
-      <button disabled={!checked.length} onClick={() => { const refs = checked.map(value => {
+      <p id="claim-scope" aria-live="polite"><strong>{checked.length} selected across all terminals. </strong>Bulk claims include all checked berth calls. Review the selection summary in the selected terminal before claiming.</p>
+      <button aria-describedby="claim-scope" disabled={!checked.length} onClick={() => { const refs = checked.map(value => {
         const [terminalId = '', callId = ''] = value.split('/'); return { terminalId, callId } })
         const result = claimTerminalCalls(collection, refs, planner)
         persist(result.collection, `${String(result.updated.length)} claimed; ${String(result.skipped.length)} skipped; ${String(result.blocked.length)} blocked.`)
