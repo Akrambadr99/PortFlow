@@ -1,0 +1,1 @@
+import{O as e,k as t,t as n}from"./index-DtfYbSvd.js";var r=t(e(),1);function i(){let e=(0,r.useContext)(n);if(!e)throw Error(`useWorkbench must be used inside WorkbenchProvider`);return e}export{i as t};
