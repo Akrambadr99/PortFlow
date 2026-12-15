@@ -14,12 +14,12 @@ module.exports = async function check(page, base, n, dir) {
     assert(await more.evaluate((e) => e.parentElement.open));
     await page.keyboard.press("Enter");
     await page.locator(".quick-actions a").first().focus();
-    await page.evaluate(() => scrollTo(0, 0));
+    await page.evaluate(() => globalThis.scrollTo(0, 0));
     assert.equal(await page.locator("main").count(), 1);
 
     await page.waitForTimeout(450);
     const extent = await page.evaluate(
-      () => document.documentElement.scrollWidth,
+      () => globalThis.document.documentElement.scrollWidth,
     );
     await page.screenshot({
       path: dir + "/" + n + "-" + width + ".png",
@@ -51,7 +51,7 @@ module.exports = async function check(page, base, n, dir) {
           await button("Select this page").click();
           await page.getByLabel("Search terminal or vessel").fill("TERM-EAST");
           await page.waitForFunction(() =>
-            document
+            globalThis.document
               .querySelector("#claim-scope")
               ?.textContent.startsWith("4 selected"),
           );
