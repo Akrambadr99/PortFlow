@@ -1,0 +1,1 @@
+import{O as e,k as t,o as n}from"./index-hC65_IeE.js";var r=t(e(),1);function i(){let e=(0,r.useContext)(n);if(!e)throw Error(`App services are unavailable outside AppProviders.`);return e}export{i as t};
